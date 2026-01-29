@@ -28,19 +28,31 @@ This Roblox game teaches real Python programming concepts through a safe, sandbo
   - Unlocked commands
   - Achievements and statistics
 
-### Learning Stages
+- **UI System**: Complete user interface including:
+  - Main menu with animated decorations
+  - Level select with stage/level grids
+  - Code editor with line numbers
+  - Achievement notifications and list view
+  - Tutorial dialog system
 
-| Stage | Name | Concepts |
-|-------|------|----------|
-| 0 | Introduction | What is code, execution order |
-| 1 | Basic Commands | Function calls, sequential execution |
-| 2 | Variables | Assignment, numbers, data types |
-| 3 | Conditions | if/else, booleans, comparison |
-| 4 | Loops | for, while, range, iteration |
-| 5 | Functions | def, parameters, return values |
-| 6 | Data Structures | Lists, indexing |
-| 7 | Mini Projects | Algorithms, problem solving |
-| 8 | Advanced | Optimization, complex logic |
+- **Sound Manager**: Full audio support for:
+  - Background music with crossfade
+  - UI sound effects
+  - Gameplay feedback sounds
+
+### Learning Stages (50+ Levels)
+
+| Stage | Name | Levels | Concepts |
+|-------|------|--------|----------|
+| 0 | Introduction | 2 | What is code, execution order |
+| 1 | Basic Commands | 8 | Function calls, sequential execution |
+| 2 | Variables | 7 | Assignment, numbers, data types |
+| 3 | Conditions | 7 | if/else, booleans, comparison |
+| 4 | Loops | 8 | for, while, range, iteration |
+| 5 | Functions | 7 | def, parameters, return values |
+| 6 | Data Structures | 7 | Lists, indexing, nested data |
+| 7 | Mini Projects | 4 | Algorithms, problem solving |
+| 8 | Advanced | 5 | Optimization, complex logic |
 
 ### Available Commands
 
@@ -51,6 +63,9 @@ This Roblox game teaches real Python programming concepts through a safe, sandbo
 - `turn_right()` - Turn 90° right
 - `jump()` - Jump over obstacles
 - `wait(seconds)` - Pause execution
+
+**Stage 2+ (Output)**:
+- `print()` - Display values in console
 
 **Stage 3+ (Sensing)**:
 - `is_blocked()` - Check if path is blocked
@@ -64,35 +79,65 @@ This Roblox game teaches real Python programming concepts through a safe, sandbo
 - `use_item()` - Use held item
 - `has_item()` - Check if holding item
 
+**Stage 6+ (Advanced)**:
+- `get_position()` - Get current coordinates
+- `get_direction()` - Get facing direction
+
+**Stage 8+ (Expert)**:
+- `measure_distance()` - Measure distance to object
+- `send_message()` - Communication for multiplayer
+
+### Built-in Functions
+
+- `print()` - Output to console
+- `len()` - Get length of list/string
+- `range()` - Generate number sequences
+- `int()` - Convert to integer
+- `str()` - Convert to string
+- `abs()` - Absolute value
+- `min()` / `max()` - Find minimum/maximum
+- `type()` - Get value type
+
 ## Project Structure
 
 ```
 src/
 ├── ServerScriptService/
-│   └── GameServer.server.lua      # Server initialization & level building
+│   └── GameServer.server.lua       # Server initialization & level building
 │
 ├── StarterPlayer/
 │   └── StarterPlayerScripts/
-│       └── GameClient.client.lua  # Client game initialization
+│       └── GameClient.client.lua   # Client game initialization
 │
 ├── ReplicatedStorage/
 │   ├── Modules/
-│   │   ├── PythonInterpreter.lua  # Python parser & executor
-│   │   ├── CommandHandler.lua     # Command execution & whitelist
-│   │   ├── InputController.lua    # Keyboard/controller handling
-│   │   ├── GUIController.lua      # Code editor UI
-│   │   ├── ProgressionSystem.lua  # Save data & progression
-│   │   └── GameController.lua     # Main game orchestration
+│   │   ├── PythonInterpreter.lua   # Python parser & executor
+│   │   ├── CommandHandler.lua      # Command execution & whitelist
+│   │   ├── InputController.lua     # Keyboard/controller handling
+│   │   ├── GUIController.lua       # Code editor UI
+│   │   ├── ProgressionSystem.lua   # Save data & progression
+│   │   ├── GameController.lua      # Main game orchestration
+│   │   ├── MainMenuUI.lua          # Main menu interface
+│   │   ├── LevelSelectUI.lua       # Level selection interface
+│   │   ├── AchievementUI.lua       # Achievement system UI
+│   │   └── SoundManager.lua        # Audio management
 │   │
 │   ├── LevelData/
 │   │   ├── Stage0_Introduction.lua
-│   │   └── Stage1_BasicCommands.lua
+│   │   ├── Stage1_BasicCommands.lua
+│   │   ├── Stage2_Variables.lua
+│   │   ├── Stage3_Conditions.lua
+│   │   ├── Stage4_Loops.lua
+│   │   ├── Stage5_Functions.lua
+│   │   ├── Stage6_DataStructures.lua
+│   │   ├── Stage7_MiniProjects.lua
+│   │   └── Stage8_Advanced.lua
 │   │
 │   └── Shared/
-│       └── Utils.lua              # Utility functions
+│       └── Utils.lua               # Utility functions
 │
 └── StarterGui/
-    └── (GUI prefabs created via code)
+    └── (GUI created via code)
 ```
 
 ## Installation in Roblox Studio
@@ -104,6 +149,26 @@ src/
    - `ReplicatedStorage/` modules go in ReplicatedStorage
 3. Rename files appropriately (remove `.lua` extension, keep `.server` or `.client` suffix for scripts)
 4. Play test to verify functionality
+
+## Level Types
+
+- **Observation**: Watch code execute (Stage 0)
+- **Guided**: Pre-filled code with hints
+- **Practice**: Write code with objectives
+- **Challenge**: Minimal guidance, complex goals
+- **Project**: Multi-step real-world problems
+
+## Achievements
+
+20+ achievements including:
+- 🎉 Hello, World! - Run your first code
+- ⭐ Getting Started - Complete Stage 0
+- 🔄 Loop Master - Use 10+ iterations
+- 📝 Function Creator - Define a function
+- 🐛 Bug Hunter - Fix 10 errors
+- ⚡ Speed Coder - Complete under 30 seconds
+- 💎 Perfectionist - Optimal code length
+- 🐍 Python Master - Complete all stages
 
 ## Design Philosophy
 
@@ -139,18 +204,32 @@ The game teaches **real Python concepts** accurately:
 ### Performance
 
 - Command execution includes configurable delays for visual clarity
-- Maximum iteration limits prevent infinite loops
-- Call stack depth limits prevent stack overflow
+- Maximum iteration limits (1000) prevent infinite loops
+- Call stack depth limits (100) prevent stack overflow
+
+### Python Features Supported
+
+- Variables and assignment
+- Arithmetic operators (+, -, *, /, //, %, **)
+- Comparison operators (==, !=, <, >, <=, >=)
+- Logical operators (and, or, not)
+- if/elif/else statements
+- for loops with range()
+- while loops
+- break and continue
+- Function definitions with def
+- Parameters and return values
+- Lists with indexing
+- Comments with #
 
 ## Future Enhancements
 
-- [ ] Add Stages 2-8 level content
 - [ ] Implement multiplayer puzzle support
 - [ ] Add code sharing between players
-- [ ] Create achievement system UI
-- [ ] Add sound effects and music
 - [ ] Implement mobile touch support
 - [ ] Create level editor for community content
+- [ ] Add more mini-games and challenges
+- [ ] Localization for multiple languages
 
 ## License
 
@@ -159,3 +238,7 @@ Educational use permitted. See LICENSE file for details.
 ## Credits
 
 Built as an educational tool to teach Python programming through engaging gameplay.
+
+---
+
+**Total: 17 modules, 9 stage files, 50+ levels, 10,000+ lines of Luau code**
